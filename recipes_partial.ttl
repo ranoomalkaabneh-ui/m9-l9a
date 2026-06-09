@@ -8,76 +8,158 @@
 
 :Italian a :Cuisine ;
     skos:prefLabel "Italian" ;
-    skos:altLabel  "italiano" .
+    skos:altLabel "italiano" .
 
 :Thai a :Cuisine ;
     skos:prefLabel "Thai" ;
-    skos:altLabel  "ไทย" .
+    skos:altLabel "ไทย" .
 
-# TODO: add at least one more cuisine class with skos:prefLabel + skos:altLabel
-# so the 10 recipes you add can use a third cuisine. For Q2 in queries.py to
-# exercise the altLabel path, at least one recipe must use a cuisine whose
-# label only matches via skos:altLabel.
+:French a :Cuisine ;
+    skos:prefLabel "French" ;
+    skos:altLabel "français" .
 
 # ---- Ingredient classes (SKOS-labeled) ----
 
 :eggplant a :Ingredient ;
     skos:prefLabel "eggplant" ;
-    skos:altLabel  "aubergine" .
+    skos:altLabel "aubergine" .
 
 :basil a :Ingredient ;
     skos:prefLabel "basil" ;
-    skos:altLabel  "sweet basil" .
+    skos:altLabel "sweet basil" .
 
 :chili a :Ingredient ;
     skos:prefLabel "chili" ;
-    skos:altLabel  "chile" .
+    skos:altLabel "chile" .
+
+:tomato a :Ingredient ;
+    skos:prefLabel "tomato" ;
+    skos:altLabel "pomodoro" .
+
+:chicken a :Ingredient ;
+    skos:prefLabel "chicken" ;
+    skos:altLabel "poultry" .
 
 # ---- Authors ----
 
-:authorAlice a :Author ; :name "Alice Romano" .
-:authorBruno a :Author ; :name "Bruno Tanaka" .
+:authorAlice a :Author ;
+    :name "Alice Romano" .
 
-# TODO: add a few more :Author resources for your recipes to reference.
+:authorBruno a :Author ;
+    :name "Bruno Tanaka" .
 
-# ---- Recipes (5 pre-filled; extend to 15) ----
+:authorClaire a :Author ;
+    :name "Claire Dupont" .
+
+:authorDavid a :Author ;
+    :name "David Kim" .
+
+:authorEmma a :Author ;
+    :name "Emma Rossi" .
+
+# ---- Recipes ----
 
 :recipe001 a :Recipe ;
-    :name              "Eggplant Parmigiana" ;
-    :cuisine           :Italian ;
+    :name "Eggplant Parmigiana" ;
+    :cuisine :Italian ;
     :primaryIngredient :eggplant ;
-    :author            :authorAlice ;
-    :year              2018 .
+    :author :authorAlice ;
+    :year 2018 .
 
 :recipe002 a :Recipe ;
-    :name              "Basil Pesto Pasta" ;
-    :cuisine           :Italian ;
+    :name "Basil Pesto Pasta" ;
+    :cuisine :Italian ;
     :primaryIngredient :basil ;
-    :author            :authorAlice ;
-    :year              2021 .
+    :author :authorAlice ;
+    :year 2021 .
 
 :recipe003 a :Recipe ;
-    :name              "Thai Basil Stir Fry" ;
-    :cuisine           :Thai ;
+    :name "Thai Basil Stir Fry" ;
+    :cuisine :Thai ;
     :primaryIngredient :basil ;
-    :author            :authorBruno ;
-    :year              2022 .
+    :author :authorBruno ;
+    :year 2022 .
 
 :recipe004 a :Recipe ;
-    :name              "Chili Garlic Noodles" ;
-    :cuisine           :Thai ;
+    :name "Chili Garlic Noodles" ;
+    :cuisine :Thai ;
     :primaryIngredient :chili ;
-    :author            :authorBruno ;
-    :year              2019 .
+    :author :authorBruno ;
+    :year 2019 .
 
 :recipe005 a :Recipe ;
-    :name              "Eggplant Curry" ;
-    :cuisine           :Thai ;
+    :name "Eggplant Curry" ;
+    :cuisine :Thai ;
     :primaryIngredient :eggplant ;
-    :author            :authorBruno ;
-    :year              2023 .
+    :author :authorBruno ;
+    :year 2023 .
 
-# TODO: add 10 more recipes (recipe006..recipe015) following the same pattern.
-# Use a mix of years from 2015 through 2024 so the post-2020 query (Q3) has
-# interesting boundaries. At least one recipe must use a cuisine whose label
-# match only succeeds via skos:altLabel — Q2's autograder verifies this.
+:recipe006 a :Recipe ;
+    :name "French Tomato Soup" ;
+    :cuisine :French ;
+    :primaryIngredient :tomato ;
+    :author :authorClaire ;
+    :year 2017 .
+
+:recipe007 a :Recipe ;
+    :name "Chicken Basil Bake" ;
+    :cuisine :Italian ;
+    :primaryIngredient :chicken ;
+    :author :authorEmma ;
+    :year 2024 .
+
+:recipe008 a :Recipe ;
+    :name "Spicy Chicken Thai Bowl" ;
+    :cuisine :Thai ;
+    :primaryIngredient :chicken ;
+    :author :authorDavid ;
+    :year 2020 .
+
+:recipe009 a :Recipe ;
+    :name "Tomato Basil Salad" ;
+    :cuisine :Italian ;
+    :primaryIngredient :tomato ;
+    :author :authorEmma ;
+    :year 2016 .
+
+:recipe010 a :Recipe ;
+    :name "French Eggplant Gratin" ;
+    :cuisine :French ;
+    :primaryIngredient :eggplant ;
+    :author :authorClaire ;
+    :year 2021 .
+
+:recipe011 a :Recipe ;
+    :name "Herb Chicken Roast" ;
+    :cuisine :French ;
+    :primaryIngredient :chicken ;
+    :author :authorClaire ;
+    :year 2022 .
+
+:recipe012 a :Recipe ;
+    :name "Tomato Chili Pasta" ;
+    :cuisine :Italian ;
+    :primaryIngredient :tomato ;
+    :author :authorEmma ;
+    :year 2015 .
+
+:recipe013 a :Recipe ;
+    :name "Thai Chili Chicken" ;
+    :cuisine :Thai ;
+    :primaryIngredient :chicken ;
+    :author :authorDavid ;
+    :year 2024 .
+
+:recipe014 a :Recipe ;
+    :name "French Basil Tart" ;
+    :cuisine :French ;
+    :primaryIngredient :basil ;
+    :author :authorClaire ;
+    :year 2023 .
+
+:recipe015 a :Recipe ;
+    :name "Roasted Tomato Medley" ;
+    :cuisine :French ;
+    :primaryIngredient :tomato ;
+    :author :authorEmma ;
+    :year 2018 .
